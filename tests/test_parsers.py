@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import pytest
 
+pytest.importorskip("tree_sitter")
+
 from repo_ctx.parsers import extract_structure_blocks, language_for_suffix
 
 

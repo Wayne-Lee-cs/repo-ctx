@@ -1,8 +1,9 @@
 from pathlib import Path
 from unittest.mock import patch
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
 
 from repo_ctx.models import FileCandidate, FileChunk, RankingRequest
 from repo_ctx.ranker import (

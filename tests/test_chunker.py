@@ -1,6 +1,17 @@
 from pathlib import Path
 
+import pytest
+
 from repo_ctx.chunker import build_chunks, normalize_chunk_config
+
+try:
+    import tree_sitter  # noqa: F401
+
+    has_tree_sitter = True
+except ImportError:
+    has_tree_sitter = False
+
+requires_tree_sitter = pytest.mark.skipif(not has_tree_sitter, reason="tree-sitter not installed")
 
 
 def test_normalize_chunk_config_keeps_overlap_valid() -> None:
@@ -65,6 +76,7 @@ print(value)
     assert chunks[0].summary_text == "value = 42"
 
 
+@requires_tree_sitter
 def test_js_chunks_extract_function_definitions() -> None:
     content = "function hello() {\n    return 1;\n}\n\nclass Foo {\n    bar() {\n        return 2;\n    }\n}\n"
 
@@ -76,6 +88,7 @@ def test_js_chunks_extract_function_definitions() -> None:
     assert any(chunk.symbol_name == "Foo" for chunk in chunks)
 
 
+@requires_tree_sitter
 def test_ts_chunks_extract_interface_and_class() -> None:
     content = "interface User {\n    name: string;\n}\n\nclass Foo implements User {\n    name: string;\n}\n"
 
@@ -86,6 +99,7 @@ def test_ts_chunks_extract_interface_and_class() -> None:
     assert "Foo" in symbols
 
 
+@requires_tree_sitter
 def test_go_chunks_extract_functions() -> None:
     content = "package main\n\nfunc hello() string {\n    return \"hi\"\n}\n\ntype Foo struct {\n    Bar int\n}\n"
 
@@ -96,6 +110,7 @@ def test_go_chunks_extract_functions() -> None:
     assert any(chunk.symbol_name == "hello" for chunk in chunks)
 
 
+@requires_tree_sitter
 def test_rust_chunks_extract_functions_and_structs() -> None:
     content = "fn hello() -> i32 {\n    42\n}\n\nstruct Foo {\n    bar: i32,\n}\n"
 
@@ -106,6 +121,7 @@ def test_rust_chunks_extract_functions_and_structs() -> None:
     assert "Foo" in symbols
 
 
+@requires_tree_sitter
 def test_java_chunks_extract_class() -> None:
     content = "public class Foo {\n    public void bar() {\n        return;\n    }\n}\n"
 

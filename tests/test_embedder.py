@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
 
 from repo_ctx.embedder import (
     build_candidate_text,
