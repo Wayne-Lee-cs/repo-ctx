@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-ctx"
+version = "0.1.0"
+description = "面向大模型辅助编程的本地代码上下文打包工具"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Wayne Lee" }]
+dependencies = [
+  "pathspec>=0.12.1,<1.0",
+  "rich>=13.7.1,<15.0",
+  "tiktoken>=0.6.0,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+parsers = [
+  "tree-sitter>=0.22.0,<1.0",
+  "tree-sitter-javascript>=0.22.0,<1.0",
+  "tree-sitter-typescript>=0.22.0,<1.0",
+  "tree-sitter-go>=0.22.0,<1.0",
+  "tree-sitter-java>=0.22.0,<1.0",
+  "tree-sitter-rust>=0.22.0,<1.0",
+]
+semantic = ["sentence-transformers>=2.2.0,<4.0"]
+
+[project.scripts]
+repo-ctx = "repo_ctx.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
